@@ -17,7 +17,7 @@
 # Variables reglables : DEPS_PREFIX, JOBS, BLAS_LIBS, LAPACK_LIBS.
 set -euo pipefail
 
-HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 CODE_DIR=${1:-}
 DEPS_PREFIX=${DEPS_PREFIX:-$HERE/install}
 JOBS=${JOBS:-$(nproc)}

@@ -76,8 +76,10 @@ if [ -n "${SLURM_JOB_ID:-}" ]; then
 fi
 
 # ---------- Etape 1 : sur le noeud de connexion ----------
-DEPS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-CODE_DIR=$(cd "${1:-$DEPS_DIR/..}" && pwd)
+# (pwd -P : chemin reel, sans lien symbolique, car il est grave dans le binaire par -rpath ; un lien vers le
+# scratch place dans un $HOME rendrait les bibliotheques introuvables pour les autres utilisateurs du dossier)
+DEPS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+CODE_DIR=$(cd "${1:-$DEPS_DIR/..}" && pwd -P)
 if [ ! -d "$CODE_DIR/src/electrical_resistivity/Release" ]; then
     echo "ERREUR : $CODE_DIR n'est pas la racine du depot ert_ddp2.5d-fwd_python" >&2
     echo "Usage : bash $0 [CHEMIN_DU_CODE]" >&2
