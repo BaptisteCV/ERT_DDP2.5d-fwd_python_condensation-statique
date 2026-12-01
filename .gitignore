@@ -52,3 +52,8 @@ num_test_runs/
 src/electrical_resistivity/makefile.init
 # Dependances installees par ert_deps/install.sh (compilees, propres a la machine)
 ert_deps/install/
+
+# Cluster MESO : dossiers de travail et logs de ert_deps/test_case.slurm et ert_deps/compile_meso.sh
+/runs/
+/test_case_*.log
+ert_deps/compile_meso_*.log
